@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Split Complete</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+	<div class="container">
+		<h1>Split Complete</h1>
+		<p>
+			<strong>{{ original_filename }}</strong> split into {{ chunks|length }} chunks of {{ chunk_seconds }}s.
+		</p>
+
+		<h2>Download ZIP</h2>
+		<p>
+			<a class="button" href="{{ zip.href }}">{{ zip.name }}</a>
+			<span class="muted">({{ zip.size_mb }} MB)</span>
+		</p>
+
+		<h2>Download Individual Chunks</h2>
+		<ul class="file-list">
+			{% for c in chunks %}
+			<li>
+				<a href="{{ c.href }}">{{ c.name }}</a>
+				<span class="muted">({{ c.size_mb }} MB)</span>
+			</li>
+			{% endfor %}
+		</ul>
+
+		<p><a href="/">Process another file</a></p>
+	</div>
+</body>
+</html>
+
+

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Video Splitter</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+	<div class="container">
+		<h1>Video Splitter</h1>
+		<p>Upload up to 5 GB video files and split into 60-second chunks. Chunks will be named <strong>chun1, chun2, ...</strong></p>
+
+		<form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+			<div class="field">
+				<label for="file">Video file</label>
+				<input id="file" name="file" type="file" accept="video/*" required />
+			</div>
+			<div class="field">
+				<label for="chunk_seconds">Chunk length (seconds)</label>
+				<input id="chunk_seconds" name="chunk_seconds" type="number" min="1" value="60" />
+			</div>
+			<button type="submit">Upload & Split</button>
+		</form>
+
+		<div id="hint">
+			<p><em>Tip:</em> Keep this tab open during processing. Large files may take a while to upload and segment.</p>
+		</div>
+	</div>
+</body>
+</html>
+
+
